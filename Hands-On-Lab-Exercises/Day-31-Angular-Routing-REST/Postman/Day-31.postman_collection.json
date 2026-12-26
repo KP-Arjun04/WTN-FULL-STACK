@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Day 31 - Angular-Routing-REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "studentUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "courseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "marksUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "nodeUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "departmentId",
+      "value": ""
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Create student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"department\":\"Computing\",\"marks\":82,\"studentName\":\"Maya\",\"email\":\"maya-{{runId}}@example.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('runId', Date.now().toString());",
+              "pm.collectionVariables.unset('studentId');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Response is JSON', () => pm.response.to.be.json);",
+              "if (pm.response.code === 201) { const value = pm.response.json().studentId; if (value != null) pm.collectionVariables.set('studentId', String(value)); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 List students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Get created student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Update marks",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"department\":\"Computing\",\"marks\":90,\"studentName\":\"Maya\",\"email\":\"maya-{{runId}}@example.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Delete created student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

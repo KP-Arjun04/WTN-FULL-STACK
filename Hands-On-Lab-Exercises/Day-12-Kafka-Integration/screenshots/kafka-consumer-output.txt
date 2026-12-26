@@ -1,0 +1,1 @@
+Student registration: StudentRegistered[studentId=1, studentName=Maya]

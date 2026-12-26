@@ -1,0 +1,67 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+body{margin:0;font-family:Roboto,Arial,sans-serif;background:#f5f7fb;color:#17283c}
+main{max-width:1100px;margin:2rem auto;padding:0 1rem;min-height:70vh}
+mat-toolbar{gap:1rem}mat-toolbar a{color:inherit;font-size:16px}
+table{width:100%}footer{padding:1rem;text-align:center;background:#173653;color:white}
+article,form{padding:1rem;margin:1rem 0;background:white;border-radius:8px}
+.pass{color:#17622f}
+body{background:#f4f2ed;color:#293b45}
+main{max-width:1120px}
+mat-toolbar{background:#344d65!important;color:#fff!important}
+mat-toolbar a{text-decoration:none;padding:.35rem .65rem;border-radius:4px}
+mat-toolbar a:hover{background:#486279}
+table.mat-mdc-table,mat-paginator{background:#fffefa!important}
+th.mat-mdc-header-cell{color:#344d65!important;font-weight:600}
+article{border:1px solid #d5dcd9;border-left:4px solid #a77b42;background:#fffefa}
+button:not([mat-button]){cursor:pointer}
+footer{background:#344d65}
+.section-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#647464;font-weight:600}
+.profile-panel,.card-lab{background:#fffefa;border:1px solid #d5dcd9;border-radius:8px;padding:1.5rem;margin-top:1rem}
+.profile-panel{max-width:720px;border-left:4px solid #a77b42}
+.profile-panel dl{display:grid;grid-template-columns:130px 1fr;gap:.8rem}
+.profile-panel dt{color:#576970}.profile-panel dd{margin:0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.card-grid student-card{display:block}
+.card-grid{align-items:start}
+.card-grid article{margin:.5rem 0;min-height:150px;height:auto}
+.card-lab>a{display:inline-block;margin-top:1rem}
+.selection{padding:.75rem;background:#e6eee7;border-radius:5px}
+form{border:1px solid #d5dcd9;background:#fffefa}
+form:not(.ng-valid) input:not(.mat-mdc-input-element){border-color:#a4b4b3}
+input:not(.mat-mdc-input-element){font:inherit;border:1px solid #a4b4b3;border-radius:4px;padding:.45rem .6rem;margin:.25rem}
+button:not(.mat-mdc-button-base){font:inherit;background:#344d65;color:white;border:0;border-radius:4px;padding:.45rem .8rem}
+a{color:#315e78}
+.lab-links{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
+.lab-links a{padding:.65rem 1rem;border:1px solid #b7c7cb;border-radius:5px;text-decoration:none}
+.registration-form{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.registration-form mat-form-field{flex:1 1 190px}
+select{font:inherit;padding:.45rem;border:1px solid #a4b4b3;border-radius:4px;background:#fffefa}
+
+body{background:#eef1f6;color:#20314b;font-family:Roboto,Arial,sans-serif}
+.workspace-sidebar{position:fixed;inset:0 auto 0 0;width:220px;background:#192944;color:white;padding:26px 16px;display:flex;flex-direction:column;z-index:2}
+.brand{font-size:24px;letter-spacing:-1px;padding:0 12px 42px}
+.nav-caption{font-size:11px;color:#a9b9d1;letter-spacing:.13em;text-transform:uppercase;padding:0 14px 12px}
+.workspace-sidebar nav{display:grid;gap:5px}
+.workspace-sidebar nav a{color:#d7e1f1;text-decoration:none;padding:13px 16px;border-radius:8px;font-size:15px}
+.workspace-sidebar nav a.active{background:#4859cb;color:white;font-weight:600}
+.sidebar-user{margin-top:auto;border-top:1px solid #3b4c66;padding:18px 6px 0;display:flex;gap:10px;align-items:center;font-size:14px}
+.avatar{display:grid;place-items:center;background:#e0e5fb;color:#4055bb;width:36px;height:36px;border-radius:50%}
+.workspace-top{margin-left:220px;background:white;border-bottom:1px solid #dce2eb;height:67px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;font-size:14px}
+.workspace-top span,.directory-heading p,.table-footer{color:#65748a}
+main{margin:0 0 0 220px;max-width:none;padding:30px 4%;min-height:calc(100vh - 67px)}
+.directory-heading,.table-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.directory h1{font-size:32px;letter-spacing:-1px;margin:0}
+.directory-heading p{margin:6px 0 0}
+.add-link{background:#4657c7;color:white;text-decoration:none;border-radius:8px;padding:12px 16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 20px}
+.metric,.directory-table{background:white;border:1px solid #dbe2ed;border-radius:14px;box-shadow:0 2px 5px #233b6010}
+.metric{display:flex;align-items:center;gap:14px;padding:22px 16px}
+.metric strong,.metric small{display:block}.metric strong{font-size:25px}.metric small{color:#63738b}
+.metric-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-weight:700;background:#e0e5fb;color:#4055bb}
+.m1{background:#dff1eb;color:#22826e}.m2{background:#ede5fa;color:#8054bc}.m3{background:#faedd9;color:#a86216}
+.directory-table{overflow:hidden}.table-tools,.table-footer{padding:16px 20px}
+.directory-table table,.directory-table mat-paginator{background:white!important}
+.directory-table th{background:#f1f4f9!important}
+@media(max-width:900px){.workspace-sidebar{width:160px}.workspace-top,main{margin-left:160px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.workspace-sidebar{position:static;width:auto;padding:12px}.brand,.nav-caption,.sidebar-user{display:none}.workspace-sidebar nav{display:flex;flex-wrap:wrap}.workspace-top,main{margin-left:0}}

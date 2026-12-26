@@ -1,0 +1,9 @@
+
+> start
+> node dist/fundamentals.js
+
+Maya Computing 82 Pass
+Department match
+Arun Design 75 Pass
+Sara Science 91 Pass
+{ scores: [ 82, 75, 91 ], average: 82.66666666666667 }
