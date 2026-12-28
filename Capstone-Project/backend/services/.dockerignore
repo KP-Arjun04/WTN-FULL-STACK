@@ -1,0 +1,10 @@
+**/target
+data
+logs
+**/.idea
+**/.vscode
+.env*
+**/.env*
+!.env.example
+**/*.pem
+**/*.key

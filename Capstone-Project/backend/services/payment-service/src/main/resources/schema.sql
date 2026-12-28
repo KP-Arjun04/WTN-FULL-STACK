@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS payment_records (order_code VARCHAR(40) PRIMARY KEY, provider_order_id VARCHAR(100) UNIQUE, provider_payment_id VARCHAR(100), amount DECIMAL(12,2) NOT NULL, status VARCHAR(30) NOT NULL, provider VARCHAR(30) NOT NULL);

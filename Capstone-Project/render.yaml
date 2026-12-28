@@ -1,0 +1,226 @@
+envVarGroups:
+  - name: fieldmarket-shared
+    envVars:
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_INTERNAL_KEY
+        generateValue: true
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DATABASE_PREFIX
+        value: fieldmarket_
+      - key: MYSQL_SSL_MODE
+        value: VERIFY_IDENTITY
+      - key: MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL
+        value: "false"
+services:
+  - type: pserv
+    name: fieldmarket-auth
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./auth-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8081"
+      - key: FARMER_SERVICE_URL
+        fromService:
+          name: fieldmarket-farmer
+          type: pserv
+          property: hostport
+  - type: pserv
+    name: fieldmarket-farmer
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./farmer-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8082"
+  - type: pserv
+    name: fieldmarket-product
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./product-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8083"
+      - key: FARMER_SERVICE_URL
+        fromService:
+          name: fieldmarket-farmer
+          type: pserv
+          property: hostport
+      - key: INVENTORY_SERVICE_URL
+        fromService:
+          name: fieldmarket-inventory
+          type: pserv
+          property: hostport
+  - type: pserv
+    name: fieldmarket-inventory
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./inventory-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8084"
+  - type: pserv
+    name: fieldmarket-order
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./order-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8085"
+      - key: PRODUCT_SERVICE_URL
+        fromService:
+          name: fieldmarket-product
+          type: pserv
+          property: hostport
+      - key: INVENTORY_SERVICE_URL
+        fromService:
+          name: fieldmarket-inventory
+          type: pserv
+          property: hostport
+      - key: NOTIFICATION_SERVICE_URL
+        fromService:
+          name: fieldmarket-notification
+          type: pserv
+          property: hostport
+  - type: pserv
+    name: fieldmarket-payment
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./payment-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8086"
+      - key: APP_PAYMENT_MODE
+        value: disabled
+      - key: ORDER_SERVICE_URL
+        fromService:
+          name: fieldmarket-order
+          type: pserv
+          property: hostport
+  - type: pserv
+    name: fieldmarket-notification
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./notification-service/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: APP_MAIL_ENABLED
+        value: "false"
+      - key: FARMER_SERVICE_URL
+        fromService:
+          name: fieldmarket-farmer
+          type: pserv
+          property: hostport
+      - key: PORT
+        value: "8087"
+  - type: web
+    name: fieldmarket-gateway
+    runtime: docker
+    rootDir: backend/services
+    dockerfilePath: ./api-gateway/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - fromGroup: fieldmarket-shared
+      - key: APP_CORS_ORIGINS
+        value: http://localhost:5173
+      - key: AUTH_SERVICE_URL
+        fromService:
+          name: fieldmarket-auth
+          type: pserv
+          property: hostport
+      - key: FARMER_SERVICE_URL
+        fromService:
+          name: fieldmarket-farmer
+          type: pserv
+          property: hostport
+      - key: PRODUCT_SERVICE_URL
+        fromService:
+          name: fieldmarket-product
+          type: pserv
+          property: hostport
+      - key: INVENTORY_SERVICE_URL
+        fromService:
+          name: fieldmarket-inventory
+          type: pserv
+          property: hostport
+      - key: ORDER_SERVICE_URL
+        fromService:
+          name: fieldmarket-order
+          type: pserv
+          property: hostport
+      - key: PAYMENT_SERVICE_URL
+        fromService:
+          name: fieldmarket-payment
+          type: pserv
+          property: hostport
+      - key: NOTIFICATION_SERVICE_URL
+        fromService:
+          name: fieldmarket-notification
+          type: pserv
+          property: hostport

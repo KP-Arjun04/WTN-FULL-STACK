@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS inventory_stock (product_id BIGINT PRIMARY KEY, quantity INTEGER NOT NULL CHECK(quantity>=0), farmer_id VARCHAR(80) NOT NULL);
+CREATE TABLE IF NOT EXISTS stock_reservations (order_code VARCHAR(40) PRIMARY KEY, status VARCHAR(20) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS reserved_items (order_code VARCHAR(40) NOT NULL, product_id BIGINT NOT NULL, quantity INTEGER NOT NULL, PRIMARY KEY(order_code,product_id), FOREIGN KEY(order_code) REFERENCES stock_reservations(order_code), FOREIGN KEY(product_id) REFERENCES inventory_stock(product_id));
